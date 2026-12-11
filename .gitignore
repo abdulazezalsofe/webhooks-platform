@@ -1,0 +1,23 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor and patch temporary files
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local logs
+*.log
