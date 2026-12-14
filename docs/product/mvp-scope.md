@@ -886,3 +886,384 @@ T-002 must not be considered closed merely because these decisions have been doc
 **Final Principle:**
 
 Every architectural decision must have a clear justification, every security rule must be enforceable and verifiable, and every reliability guarantee must be testable and recoverable under failure conditions.
+______________________________________________________________________________________________________________________________________________
+# اتخاذ القرارات الهندسية للفجوات المفتوحة — Webhooks Platform
+
+| الحقل | القيمة |
+|---|---|
+| المشروع | Webhooks Platform |
+| المرجع | T-002 — Requirements Gaps & Consistency Audit |
+| الوثيقة المرتبطة | MVP Scope & Out of Scope |
+| نوع الوثيقة | Engineering Decisions |
+| الحالة | Proposed — Pending Approval |
+| التاريخ | 2026-12-14 |
+
+## الهدف
+
+اتخاذ القرارات الهندسية اللازمة لإغلاق الفجوات التسع المفتوحة التي تم تحديدها خلال مراجعة المتطلبات (Requirements Audit)، وتثبيت الأسس الأمنية والمعمارية والتشغيلية لمنصة Webhooks.
+
+تهدف هذه القرارات إلى:
+
+- ضمان أمن البيانات والأسرار.
+- تحديد ملكية الموارد وحدود المؤسسات والمشاريع.
+- توحيد آلية المصادقة والتفويض.
+- ضمان موثوقية استقبال الأحداث ومعالجتها وتسليمها.
+- منع فقدان الأحداث ومعالجة التكرار.
+- تحديد سياسات إعادة المحاولة والتعامل مع الإخفاقات.
+- حماية المنصة من الهجمات الأمنية.
+- تحديد سياسات الاحتفاظ بالبيانات وحذفها.
+
+جميع القرارات أدناه مقترحات هندسية للاعتماد، ولا تعتبر معتمدة رسمياً قبل موافقة أصحاب الصلاحية.
+
+---
+
+## GAP-001 — حماية HMAC Secrets
+
+**القرار:**
+
+اعتماد التشفير القابل للعكس (Authenticated Encryption) لحماية HMAC Secrets، باستخدام AES-256-GCM.
+
+**القواعد التنفيذية:**
+
+1. توليد الأسرار باستخدام Cryptographically Secure Random Number Generator.
+2. إظهار السر للمستخدم مرة واحدة عند إنشائه.
+3. تخزين الأسرار مشفرة، وعدم تخزينها كنص صريح.
+4. حفظ مفاتيح التشفير الرئيسية خارج PostgreSQL باستخدام Secret Manager أو KMS عند توفره.
+5. تخزين إصدار مفتاح التشفير (Key Version) لدعم تدوير المفاتيح.
+6. دعم Secret Rotation وRevocation.
+7. منع ظهور الأسرار في Logs وExceptions وAudit Logs.
+
+**التمييز بين أنواع المفاتيح:**
+
+- API Keys: تخزين باستخدام One-way Hashing.
+- HMAC Secrets: تخزين باستخدام Authenticated Encryption.
+
+**المبرر:** تحتاج المنصة إلى القيمة الأصلية لـ HMAC Secret لإنشاء التوقيعات والتحقق منها، بينما لا تحتاج إلى استعادة API Key للتحقق من صحته.
+
+---
+
+## GAP-003 — مصفوفة صلاحيات RBAC
+
+**القرار:**
+
+اعتماد Role-Based Access Control (RBAC) بأربعة أدوار على مستوى Organization:
+
+- Owner
+- Admin
+- Developer
+- Viewer
+
+**مصفوفة الصلاحيات:**
+
+| العملية | Owner | Admin | Developer | Viewer |
+|---|---|---|---|---|
+| عرض الموارد | نعم | نعم | نعم | نعم |
+| إدارة أعضاء المؤسسة | نعم | نعم* | لا | لا |
+| تغيير الأدوار | نعم | نعم* | لا | لا |
+| إدارة Projects | نعم | نعم | نعم | لا |
+| إدارة Sources | نعم | نعم | نعم | لا |
+| استقبال Events | نعم | نعم | نعم | لا |
+| إدارة Destinations | نعم | نعم | نعم | لا |
+| إدارة Routing Rules | نعم | نعم | نعم | لا |
+| عرض Deliveries | نعم | نعم | نعم | نعم |
+| Replay | نعم | نعم | نعم | لا |
+| إدارة API Keys | نعم | نعم | نعم* | لا |
+| إدارة Billing | نعم | لا | لا | لا |
+| حذف Organization | نعم | لا | لا | لا |
+
+*القيود:
+
+- لا يستطيع Admin حذف Owner أو تغيير دوره أو ترقية نفسه.
+- لا يستطيع Admin حذف Organization أو نقل ملكيتها.
+- Developer يستطيع إدارة مفاتيح API الخاصة بالمشاريع المصرح له بها، ولا يستطيع إدارة المفاتيح الإدارية للمؤسسة.
+- لا يمكن لأي مستخدم منح نفسه صلاحيات أعلى.
+
+**قواعد إضافية:**
+
+1. يجب أن يكون لكل Organization مالك واحد على الأقل.
+2. لا يجوز حذف آخر Owner.
+3. يجب فرض الصلاحيات في Backend وليس في Frontend فقط.
+4. يجب التحقق من Organization Membership وResource Ownership عند تنفيذ العمليات.
+5. العمليات الحساسة يجب أن تمر عبر Authorization Policies.
+
+**المبرر:** فصل المسؤوليات وتقليل الصلاحيات غير الضرورية ومنع الوصول غير المصرح به.
+
+---
+
+## GAP-004 — حدود Projects والموارد
+
+**القرار:**
+
+اعتماد Organization باعتبارها حدود العزل والملكية الأساسية (Tenant Boundary)، واعتماد Project باعتباره حدود التنظيم والملكية المنطقية للموارد داخل المؤسسة (Resource Boundary).
+
+**ملكية الموارد:**
+
+| المورد | المالك |
+|---|---|
+| Organization | Organization |
+| Member | Organization |
+| Project | Organization |
+| Source | Project |
+| Destination | Project |
+| Routing Rule | Project |
+| Event | Project + Source |
+| Delivery | Project + Destination |
+| Delivery Attempt | Delivery |
+
+**القواعد التنفيذية:**
+
+1. كل Project ينتمي إلى Organization واحدة.
+2. كل Source وDestination وRouting Rule ينتمي إلى Project واحد.
+3. لا يسمح بربط الموارد بين Projects مختلفة في MVP.
+4. كل Delivery يجب أن ترتبط بـ Destination ضمن Project نفسه.
+5. يمنع الوصول إلى موارد Organization أخرى.
+6. يجب فرض العلاقات والملكية باستخدام Foreign Keys وDatabase Constraints حيثما أمكن.
+
+**المبرر:** توفير حدود ملكية واضحة تمنع تسرب البيانات بين المؤسسات والمشاريع، وتبسط Domain Model والتفويض.
+
+---
+
+## GAP-006 — Idempotency وDuplicate Detection
+
+**القرار:**
+
+اعتماد Idempotency Key عند استقبال الأحداث، مع ضمان At-least-once في عمليات التسليم.
+
+**قواعد Ingestion:**
+
+1. دعم Header باسم `Idempotency-Key` عند استقبال الأحداث.
+2. يكون المفتاح فريداً ضمن Source.
+3. عند استقبال مفتاح جديد، يتم إنشاء Event جديد.
+4. عند إعادة استخدام المفتاح مع Payload مطابق، تعاد نتيجة الطلب السابق دون إنشاء Event جديد.
+5. عند إعادة استخدام المفتاح نفسه مع Payload مختلف، يتم إرجاع HTTP 409 Conflict.
+6. اعتماد نافذة احتفاظ أولية للمفاتيح مدتها 24 ساعة.
+7. استخدام Unique Constraint في PostgreSQL لمنع إنشاء أحداث مكررة ضمن نطاق المفتاح.
+8. تخزين Payload Hash للتحقق من تطابق محتوى الطلب.
+
+**قواعد Delivery:**
+
+- لكل Delivery معرف ثابت.
+- يبقى Delivery ID ثابتاً عبر محاولات Retry.
+- يمكن إرسال Event ID وDelivery ID إلى الوجهة المستقبلة.
+- لا تضمن المنصة Exactly-once Delivery.
+- تقع مسؤولية Idempotent Processing على النظام المستقبل.
+
+**المبرر:** التعامل الآمن مع إعادة إرسال الطلبات الناتجة عن انقطاع الاتصال أو فقدان الاستجابة، دون الخلط بين أحداث متطابقة المحتوى لكنها تمثل عمليات مختلفة.
+
+---
+
+## GAP-008 — Retention وDeletion وPrivacy
+
+**القرار:**
+
+اعتماد سياسة احتفاظ وحذف واضحة للبيانات، مع تطبيق Data Minimization وحماية البيانات الحساسة.
+
+**مدد الاحتفاظ المقترحة للـ MVP:**
+
+| نوع البيانات | مدة الاحتفاظ |
+|---|---|
+| Event Payload | 30 يوماً |
+| Delivery Request/Response Bodies | 30 يوماً |
+| Delivery Attempts Metadata | 90 يوماً |
+| Event Metadata | 90 يوماً |
+| Audit Logs | 90 يوماً |
+| Idempotency Records | 24 ساعة |
+| Database Backups | 35 يوماً |
+
+هذه مدد ابتدائية مقترحة، وتحتاج إلى موافقة Product Owner ومراجعة متطلبات الخصوصية والالتزامات القانونية.
+
+**قواعد الحذف والخصوصية:**
+
+1. حذف Payload لا يعني بالضرورة حذف Event Metadata.
+2. تطبيق الحذف التدريجي باستخدام Background Jobs.
+3. حذف بيانات المؤسسة وفق سياسة Deletion محددة.
+4. الاحتفاظ بالسجلات اللازمة للتدقيق ضمن المدة المحددة.
+5. حماية النسخ الاحتياطية بسياسة احتفاظ مستقلة.
+6. حجب البيانات الحساسة من Logs.
+7. عدم تخزين Authorization وCookie وAPI Keys وHMAC Secrets ضمن السجلات العادية.
+8. تطبيق صلاحيات الوصول إلى Payloads وHeaders.
+
+**المبرر:** تقليل تكاليف التخزين وتقليل المخاطر الأمنية والامتثال لمتطلبات الخصوصية.
+
+---
+
+## GAP-010 — تصنيف أخطاء Retryable وNon-retryable
+
+**القرار:**
+
+اعتماد تصنيف مركزي للأخطاء لتحديد الحالات التي تستوجب إعادة المحاولة والحالات التي يجب إنهاؤها دون Retry.
+
+**التصنيف المقترح:**
+
+| نوع الفشل | التصنيف |
+|---|---|
+| HTTP 2xx | Success |
+| HTTP 3xx | Non-retryable |
+| HTTP 400 | Non-retryable |
+| HTTP 401 | Non-retryable |
+| HTTP 403 | Non-retryable |
+| HTTP 404 | Non-retryable |
+| HTTP 408 | Retryable |
+| HTTP 409 | Non-retryable |
+| HTTP 425 | Retryable |
+| HTTP 429 | Retryable |
+| HTTP 500–599 | Retryable |
+| Connection Timeout | Retryable |
+| Connection Reset | Retryable |
+| Temporary DNS Failure | Retryable |
+| Invalid TLS Certificate | Non-retryable |
+
+**سياسة إعادة المحاولة:**
+
+1. اعتماد Exponential Backoff with Jitter.
+2. تحديد Maximum Retry Attempts.
+3. تحديد Base Delay وMaximum Delay.
+4. احترام Retry-After عند استلام HTTP 429 أو 503 وفق حدود السياسة المعتمدة.
+5. الانتقال إلى DLQ عند استنفاد المحاولات أو حدوث فشل غير قابل لإعادة المحاولة.
+6. الاحتفاظ بسجل كامل لمحاولات التسليم وأسباب الفشل.
+
+**المبرر:** منع إعادة المحاولة غير الضرورية، وتقليل الضغط على الأنظمة المستقبلة، وتحسين موثوقية عمليات التسليم.
+
+---
+
+## GAP-014 — Destination URL Security وSSRF Protection
+
+**القرار:**
+
+اعتماد Defense in Depth لحماية المنصة من Server-Side Request Forgery (SSRF) عند إرسال Webhooks إلى Destinations.
+
+**قواعد الأمان:**
+
+1. اعتماد HTTPS فقط في Production MVP.
+2. السماح بالمنفذ 443 فقط.
+3. رفض IP Literals والعناوين الداخلية والمحجوزة.
+4. رفض Localhost وLoopback وPrivate Networks وLink-local وCloud Metadata Endpoints.
+5. التحقق من Destination URL باستخدام URL Parser موثوق.
+6. منع Userinfo داخل URL.
+7. إجراء DNS Resolution قبل الاتصال والتحقق من جميع العناوين الناتجة.
+8. منع DNS Rebinding باستخدام الاتصال بالعنوان الذي تم التحقق منه دون إعادة حل غير مراقبة.
+9. الحفاظ على صحة TLS SNI وCertificate Validation.
+10. تعطيل HTTP Redirects بالكامل.
+11. تطبيق Connection Timeout وResponse Timeout وحدود حجم الاستجابة والرؤوس.
+12. تطبيق Network Egress Restrictions لمنع الوصول إلى الشبكات والخدمات الداخلية.
+
+**المبرر:** منع استخدام منصة Webhooks كوسيلة للوصول إلى الخدمات الداخلية أو موارد البنية التحتية الحساسة.
+
+---
+
+## GAP-015 — Durable Acceptance وOutbox Recovery
+
+**القرار:**
+
+اعتماد Transactional Outbox Pattern باستخدام PostgreSQL لضمان الحفظ الدائم للأحداث واسترداد عمليات المعالجة بعد الأعطال.
+
+**القواعد الأساسية:**
+
+1. حفظ Event وOutbox Record ضمن Database Transaction واحدة.
+2. إما أن يتم حفظ السجلين معاً أو لا يتم حفظ أي منهما.
+3. لا يتم إرجاع HTTP 2xx قبل نجاح Database Commit.
+4. PostgreSQL هو Source of Truth للأحداث المقبولة وعمليات المعالجة.
+5. لا تعتبر Queue الدليل الوحيد على قبول الحدث.
+6. يجب أن تكون Outbox Processing قابلة لإعادة التنفيذ دون آثار جانبية مكررة.
+7. دعم Processing State وLease وLease Expiration.
+8. استعادة المهام المتروكة بعد فشل Worker.
+9. الاحتفاظ بسجلات Outbox وفق سياسة Lifecycle واضحة.
+10. يمكن استخدام Queue كآلية Wake-up، مع بقاء PostgreSQL آلية الاسترداد الموثوقة.
+
+**التدفق المعتمد:**
+
+```text
+Receive Event
+     |
+     v
+Validate Request
+     |
+     v
+BEGIN TRANSACTION
+     |
+     +---- Insert Event
+     |
+     +---- Insert Outbox Record
+     |
+     v
+COMMIT
+     |
+     v
+Return HTTP 202
+     |
+     v
+Outbox Processing
+     |
+     v
+Create Deliveries
+     |
+     v
+Delivery Processing
+```
+
+**المبرر:** منع فقدان الأحداث أو نية معالجتها نتيجة فشل Queue أو Worker أو انقطاع الاتصال.
+
+---
+
+## GAP-018 — Resource Ownership وAuthorization
+
+**القرار:**
+
+اعتماد Organization-scoped Authorization مع Project-level Resource Ownership، وتطبيق التفويض على جميع طبقات النظام.
+
+**القواعد التنفيذية:**
+
+1. تحديد Organization Context بعد Authentication والتحقق من العضوية.
+2. التحقق من ملكية Project قبل الوصول إلى موارده.
+3. التحقق من Resource Ownership قبل القراءة أو التعديل أو الحذف.
+4. عدم الوثوق بالمعرفات UUID القادمة من المستخدم باعتبارها إثباتاً للصلاحية.
+5. تطبيق Tenant Scoping في Database Queries.
+6. تطبيق Authorization في REST APIs وServices وBackground Workers.
+7. التحقق من صلاحيات Replay قبل تنفيذ العملية.
+8. حماية Dashboard وLogs وAudit Records من الوصول عبر المؤسسات الأخرى.
+9. استخدام Foreign Keys وComposite Foreign Keys عند الحاجة لضمان سلامة علاقات الملكية.
+10. توحيد قواعد التفويض ضمن Authorization Layer واضحة.
+
+**المبرر:** منع IDOR وBroken Access Control وتسرب بيانات المؤسسات، وضمان استمرار العزل حتى في العمليات غير المتزامنة.
+
+---
+
+## 10. المبادئ المعمارية الناتجة عن القرارات
+
+تلتزم المنصة بالمبادئ التالية:
+
+1. PostgreSQL هو مصدر الحقيقة للبيانات والأحداث المقبولة.
+2. Transactional Outbox هو أساس Reliable Asynchronous Processing.
+3. Delivery Guarantee هي At-least-once وليست Exactly-once.
+4. Idempotency مطلوبة للتعامل مع إعادة إرسال الطلبات والتكرار.
+5. Organization هي Tenant Boundary.
+6. Project هي Resource Boundary.
+7. RBAC يجب أن يدعمه Resource-Level Authorization.
+8. Security يجب أن تطبق عبر جميع طبقات النظام.
+9. Retention وDeletion جزء من تصميم النظام وليستا مهاماً مستقبلية اختيارية.
+10. Modular Monolith هو الاتجاه المعماري المفضل ما لم تظهر متطلبات قابلة للقياس تبرر غير ذلك.
+11. لا تتم إضافة Kafka أو Microservices أو Redis دون مبرر معماري وتشغيلي واضح.
+
+## 11. متطلبات اعتماد القرارات
+
+قبل اعتبار هذه الفجوات مغلقة:
+
+- مراجعة Product Owner للقرارات المؤثرة على نطاق المنتج وتجربة العميل.
+- مراجعة Technical Lead للقرارات المعمارية والتشغيلية.
+- مراجعة Security Owner لقرارات التشفير والصلاحيات وSSRF.
+- مراجعة متطلبات الاحتفاظ والخصوصية.
+- تحديث Requirements Gaps وMVP Scope.
+- إنشاء ADR مستقل لكل قرار معماري.
+- ربط القرارات بالمتطلبات والاختبارات ومعايير القبول.
+
+## الحالة النهائية
+
+**Decision Status: Proposed — Pending Approval**
+
+هذه الوثيقة تمثل المقترحات الهندسية لإغلاق GAP-001 وGAP-003 وGAP-004 وGAP-006 وGAP-008 وGAP-010 وGAP-014 وGAP-015 وGAP-018.
+
+لا تعتبر T-002 مغلقة بمجرد كتابة هذه القرارات؛ يجب تسجيل الموافقات المطلوبة وتحديث الوثائق المرجعية أولاً.
+
+**المبدأ النهائي:**
+
+كل قرار معماري يجب أن يكون له مبرر واضح، وكل قاعدة أمنية يجب أن تكون قابلة للفرض والتحقق، وكل ضمان موثوقية يجب أن يكون قابلاً للاختبار والاسترداد بعد الفشل.
