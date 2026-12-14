@@ -501,3 +501,388 @@ validates the core business value.
 Engineering complexity is not a measure of product success. Every
 capability must justify its existence through a requirement, an
 operational necessity, or an explicitly approved decision.
+
+
+-------------------------------------------------------------------------------------------|
+# Engineering Decisions for Open Requirements Gaps — Webhooks Platform
+
+| Field | Value |
+|---|---|
+| Project | Webhooks Platform |
+| Reference | T-002 — Requirements Gaps & Consistency Audit |
+| Related Document | MVP Scope & Out of Scope |
+| Document Type | Engineering Decisions |
+| Status | Proposed — Pending Approval |
+| Date | 2026-12-14 |
+
+## 1. Purpose
+
+This document establishes the proposed engineering decisions required to resolve the nine open gaps identified during the Requirements Audit and establish the security, architectural, and operational foundations of the Webhooks Platform.
+
+These decisions aim to:
+
+- Protect sensitive data and cryptographic secrets.
+- Define organization, project, and resource ownership boundaries.
+- Establish consistent authentication and authorization mechanisms.
+- Ensure reliable event ingestion, processing, and delivery.
+- Prevent event loss and handle duplicate requests safely.
+- Standardize retry policies and failure handling.
+- Protect the platform against security vulnerabilities.
+- Define data retention, deletion, and privacy policies.
+
+All decisions in this document are proposed engineering recommendations and remain subject to approval by the appropriate stakeholders.
+
+---
+
+## GAP-001 — HMAC Secret Protection
+
+**Decision:**
+
+Adopt reversible authenticated encryption for HMAC Secrets using AES-256-GCM.
+
+**Implementation Rules:**
+
+1. Generate secrets using a Cryptographically Secure Random Number Generator.
+2. Display the secret to the user only once upon creation.
+3. Store secrets in encrypted form, never as plaintext.
+4. Keep master encryption keys outside PostgreSQL using a Secret Manager or KMS where available.
+5. Store encryption key versions to support key rotation.
+6. Support secret rotation and revocation.
+7. Prevent secrets from appearing in application logs, exceptions, and audit logs.
+
+**Credential Storage Strategy:**
+
+- API Keys: One-way hashing.
+- HMAC Secrets: Authenticated Encryption.
+
+**Rationale:** The platform must recover the original HMAC Secret to generate and verify signatures, whereas an API Key only needs to be verified.
+
+---
+
+## GAP-003 — RBAC Permission Matrix
+
+**Decision:**
+
+Adopt Role-Based Access Control (RBAC) with four organization-level roles:
+
+- Owner
+- Admin
+- Developer
+- Viewer
+
+**Proposed Permission Matrix:**
+
+| Operation | Owner | Admin | Developer | Viewer |
+|---|---|---|---|---|
+| View Resources | Yes | Yes | Yes | Yes |
+| Manage Organization Members | Yes | Yes* | No | No |
+| Change Member Roles | Yes | Yes* | No | No |
+| Manage Projects | Yes | Yes | Yes | No |
+| Manage Sources | Yes | Yes | Yes | No |
+| Ingest Events | Yes | Yes | Yes | No |
+| Manage Destinations | Yes | Yes | Yes | No |
+| Manage Routing Rules | Yes | Yes | Yes | No |
+| View Deliveries | Yes | Yes | Yes | Yes |
+| Replay Deliveries | Yes | Yes | Yes | No |
+| Manage API Keys | Yes | Yes | Yes* | No |
+| Manage Billing | Yes | No | No | No |
+| Delete Organization | Yes | No | No | No |
+
+*Additional restrictions:*
+
+- Admins cannot delete Owners, change their roles, or promote themselves.
+- Admins cannot delete an Organization or transfer its ownership.
+- Developers may manage project-scoped API Keys for authorized projects but cannot manage organization-level administrative credentials.
+- No user may grant themselves elevated privileges.
+
+**Additional Rules:**
+
+1. Every Organization must have at least one Owner.
+2. The last Owner cannot be removed.
+3. Authorization must be enforced by the Backend, not merely the Frontend.
+4. Organization Membership and Resource Ownership must be validated during operations.
+5. Sensitive operations must pass through explicit Authorization Policies.
+
+**Rationale:** Separate responsibilities, enforce least privilege, and prevent unauthorized access.
+
+---
+
+## GAP-004 — Project & Resource Boundaries
+
+**Decision:**
+
+Establish Organization as the primary ownership and isolation boundary (Tenant Boundary), and Project as the logical resource boundary within an Organization.
+
+**Resource Ownership:**
+
+| Resource | Owner |
+|---|---|
+| Organization | Organization |
+| Member | Organization |
+| Project | Organization |
+| Source | Project |
+| Destination | Project |
+| Routing Rule | Project |
+| Event | Project + Source |
+| Delivery | Project + Destination |
+| Delivery Attempt | Delivery |
+
+**Implementation Rules:**
+
+1. Every Project belongs to exactly one Organization.
+2. Every Source, Destination, and Routing Rule belongs to exactly one Project.
+3. Cross-Project resource relationships are not permitted in the MVP.
+4. Every Delivery must reference a Destination within the same Project.
+5. Access to resources belonging to another Organization is prohibited.
+6. Enforce ownership and relationships through Foreign Keys and Database Constraints wherever possible.
+
+**Rationale:** Establish clear ownership boundaries, prevent cross-tenant data leakage, and simplify the Domain Model and authorization logic.
+
+---
+
+## GAP-006 — Idempotency & Duplicate Detection
+
+**Decision:**
+
+Adopt Idempotency Keys for event ingestion while maintaining At-least-once delivery semantics.
+
+**Ingestion Rules:**
+
+1. Support an `Idempotency-Key` HTTP header during event ingestion.
+2. Scope each key to its Source.
+3. A new key creates a new Event.
+4. Reusing an existing key with an identical Payload returns the previous acceptance result without creating another Event.
+5. Reusing the same key with a different Payload returns HTTP 409 Conflict.
+6. Adopt an initial 24-hour Idempotency retention window.
+7. Enforce uniqueness using PostgreSQL Unique Constraints.
+8. Store a Payload Hash to verify request consistency.
+
+**Delivery Rules:**
+
+- Every Delivery receives a stable identifier.
+- The Delivery ID remains unchanged across its retry attempts.
+- Event ID and Delivery ID may be included in outbound webhook headers.
+- The platform does not guarantee Exactly-once Delivery.
+- Idempotent Processing is the responsibility of the receiving system.
+
+**Rationale:** Safely handle retried ingestion requests caused by network failures or lost responses without incorrectly treating distinct events with identical payloads as duplicates.
+
+---
+
+## GAP-008 — Retention, Deletion & Privacy
+
+**Decision:**
+
+Adopt an explicit data retention and deletion policy, supported by Data Minimization and sensitive-data protection.
+
+**Proposed MVP Retention Defaults:**
+
+| Data Type | Retention Period |
+|---|---|
+| Event Payload | 30 days |
+| Delivery Request/Response Bodies | 30 days |
+| Delivery Attempt Metadata | 90 days |
+| Event Metadata | 90 days |
+| Audit Logs | 90 days |
+| Idempotency Records | 24 hours |
+| Database Backups | 35 days |
+
+These are initial proposed defaults and require Product Owner approval and review against applicable privacy and legal requirements.
+
+**Deletion & Privacy Rules:**
+
+1. Deleting a Payload does not necessarily require deleting its Event Metadata.
+2. Implement progressive deletion through Background Jobs.
+3. Delete Organization data according to a defined deletion policy.
+4. Retain required audit records within their approved retention periods.
+5. Apply an independent lifecycle policy to database backups.
+6. Redact sensitive information from application logs.
+7. Do not store Authorization headers, Cookies, API Keys, or HMAC Secrets in ordinary logs.
+8. Enforce access controls for Payloads and Headers.
+
+**Rationale:** Control storage costs, reduce security exposure, and support applicable privacy requirements.
+
+---
+
+## GAP-010 — Retryable & Non-retryable Failure Classification
+
+**Decision:**
+
+Adopt centralized failure classification to determine which delivery failures should be retried and which should be terminated without retrying.
+
+**Proposed Failure Classification:**
+
+| Failure Type | Classification |
+|---|---|
+| HTTP 2xx | Success |
+| HTTP 3xx | Non-retryable |
+| HTTP 400 | Non-retryable |
+| HTTP 401 | Non-retryable |
+| HTTP 403 | Non-retryable |
+| HTTP 404 | Non-retryable |
+| HTTP 408 | Retryable |
+| HTTP 409 | Non-retryable |
+| HTTP 425 | Retryable |
+| HTTP 429 | Retryable |
+| HTTP 500–599 | Retryable |
+| Connection Timeout | Retryable |
+| Connection Reset | Retryable |
+| Temporary DNS Failure | Retryable |
+| Invalid TLS Certificate | Non-retryable |
+
+**Retry Policy:**
+
+1. Adopt Exponential Backoff with Jitter.
+2. Define Maximum Retry Attempts.
+3. Define Base Delay and Maximum Delay.
+4. Respect Retry-After when receiving HTTP 429 or 503, within approved policy limits.
+5. Move deliveries to the DLQ when retry attempts are exhausted or a non-retryable failure occurs.
+6. Preserve complete delivery attempt history and failure reasons.
+
+**Rationale:** Avoid unnecessary retries, reduce pressure on receiving systems, and improve delivery reliability.
+
+---
+
+## GAP-014 — Destination URL Security & SSRF Protection
+
+**Decision:**
+
+Adopt a Defense-in-Depth security strategy to protect the platform against Server-Side Request Forgery (SSRF) when delivering webhooks to user-configured Destinations.
+
+**Security Rules:**
+
+1. Require HTTPS in the Production MVP.
+2. Allow port 443 only.
+3. Reject IP literals, private addresses, and reserved addresses.
+4. Reject Localhost, Loopback, Private Networks, Link-local addresses, and Cloud Metadata Endpoints.
+5. Validate Destination URLs using a trusted URL parser.
+6. Reject URLs containing Userinfo.
+7. Resolve DNS before connecting and validate every resulting address.
+8. Prevent DNS Rebinding by connecting to the validated address without an uncontrolled second DNS resolution.
+9. Preserve correct TLS SNI and Certificate Validation.
+10. Disable HTTP Redirects entirely.
+11. Enforce Connection Timeouts, Response Timeouts, and response/header size limits.
+12. Apply Network Egress Restrictions to prevent access to internal networks and services.
+
+**Rationale:** Prevent the Webhooks Platform from being abused as a mechanism for accessing internal services or sensitive infrastructure resources.
+
+---
+
+## GAP-015 — Durable Acceptance & Outbox Recovery
+
+**Decision:**
+
+Adopt the Transactional Outbox Pattern using PostgreSQL to guarantee durable event acceptance and recoverable asynchronous processing.
+
+**Core Rules:**
+
+1. Persist the Event and its Outbox Record within a single Database Transaction.
+2. Both records must be committed together or neither must be committed.
+3. Never return HTTP 2xx before the Database Commit succeeds.
+4. PostgreSQL is the Source of Truth for accepted events and processing intent.
+5. A Queue must never be treated as the sole evidence of event acceptance.
+6. Outbox Processing must be safe to repeat without creating duplicate side effects.
+7. Support Processing States, Leases, and Lease Expiration.
+8. Recover abandoned tasks after Worker failures.
+9. Maintain Outbox Records according to a clearly defined lifecycle policy.
+10. A Queue may be used as a wake-up mechanism, while PostgreSQL remains the reliable recovery mechanism.
+
+**Accepted Processing Flow:**
+
+```text
+Receive Event
+     |
+     v
+Validate Request
+     |
+     v
+BEGIN TRANSACTION
+     |
+     +---- Insert Event
+     |
+     +---- Insert Outbox Record
+     |
+     v
+COMMIT
+     |
+     v
+Return HTTP 202
+     |
+     v
+Outbox Processing
+     |
+     v
+Create Deliveries
+     |
+     v
+Delivery Processing
+```
+
+**Rationale:** Prevent event loss and processing-intent loss caused by Queue failures, Worker crashes, or network interruptions.
+
+---
+
+## GAP-018 — Resource Ownership & Authorization
+
+**Decision:**
+
+Adopt Organization-scoped Authorization with Project-level Resource Ownership and enforce authorization across all system layers.
+
+**Implementation Rules:**
+
+1. Establish the Organization Context after authentication and membership verification.
+2. Validate Project ownership before accessing its resources.
+3. Validate Resource Ownership before reading, modifying, or deleting resources.
+4. Never treat user-provided UUIDs as proof of authorization.
+5. Enforce Tenant Scoping in Database Queries.
+6. Apply Authorization across REST APIs, Services, and Background Workers.
+7. Validate Replay permissions before executing replay operations.
+8. Protect Dashboards, Logs, and Audit Records against cross-organization access.
+9. Use Foreign Keys and Composite Foreign Keys where necessary to enforce ownership integrity.
+10. Centralize authorization policies within a clearly defined Authorization Layer.
+
+**Rationale:** Prevent IDOR, Broken Access Control, and cross-tenant data leakage, including in asynchronous processing workflows.
+
+---
+
+## 10. Architectural Principles Resulting from These Decisions
+
+The platform shall follow these principles:
+
+1. PostgreSQL is the Source of Truth for durable data and accepted events.
+2. Transactional Outbox is the foundation of reliable asynchronous processing.
+3. The delivery guarantee is At-least-once, not Exactly-once.
+4. Idempotency is required to handle retried requests and duplicate processing safely.
+5. Organization is the Tenant Boundary.
+6. Project is the Resource Boundary.
+7. RBAC must be complemented by Resource-Level Authorization.
+8. Security must be enforced across all system layers.
+9. Retention and Deletion are core system design requirements, not optional future enhancements.
+10. Modular Monolith is the preferred architectural direction unless measurable requirements justify a different approach.
+11. Kafka, Microservices, and Redis must not be introduced without explicit architectural and operational justification.
+
+---
+
+## 11. Decision Approval Requirements
+
+Before considering these gaps resolved:
+
+- Product Owner review is required for product scope and customer-facing decisions.
+- Technical Lead review is required for architectural and operational decisions.
+- Security Owner review is required for encryption, authorization, and SSRF decisions.
+- Data retention and privacy requirements must be reviewed.
+- Requirements Gaps and MVP Scope documents must be updated.
+- A separate Architecture Decision Record (ADR) must be created for each architectural decision.
+- Decisions must be traceable to requirements, tests, and acceptance criteria.
+
+## Final Status
+
+**Decision Status: Proposed — Pending Approval**
+
+This document establishes the proposed engineering decisions for GAP-001, GAP-003, GAP-004, GAP-006, GAP-008, GAP-010, GAP-014, GAP-015, and GAP-018.
+
+T-002 must not be considered closed merely because these decisions have been documented. Required approvals must be recorded and the relevant baseline documents must be updated first.
+
+**Final Principle:**
+
+Every architectural decision must have a clear justification, every security rule must be enforceable and verifiable, and every reliability guarantee must be testable and recoverable under failure conditions.
