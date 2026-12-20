@@ -2,9 +2,27 @@
 
 ## Status and governance
 
-This directory is reserved for **approved architectural decisions**. The repository's Engineering Work Management policy says an ADR records a decision, not a recommendation; do not mark Accepted without recording the approver role and date. No ADR existed in the inspected baseline.
+The Engineering Work Management policy distinguishes decisions from recommendations. The records below are explicitly **Proposed** review drafts created for decision closure. Acceptance still requires the approver role, date and evidence. No numbered ADR existed in the inspected baseline.
 
-As T-002 remains open and no stakeholder approval was supplied, this architecture package does **not** create numbered ADRs falsely marked Accepted. The following is a decision backlog, not an ADR. After approval, create a numbered ADR for each coherent decision and preserve superseded history.
+T-002 remains open. The following backlog preserves the original D identifiers. Numbered proposals group related decisions for review; update their status only on explicit authorization and preserve superseded history.
+
+## Proposed records
+
+| Record | Backlog |
+|---|---|
+| [0001](0001-modular-monolith.md) | D-01 |
+| [0002](0002-data-and-migrations.md) | D-02, D-03 |
+| [0003](0003-queue-backend.md) | D-04 |
+| [0004](0004-outbox-and-idempotency.md) | D-05, D-06 |
+| [0005](0005-tenant-authorization.md) | D-07 |
+| [0006](0006-credential-protection.md) | D-08 |
+| [0007](0007-delivery-and-replay.md) | D-09, D-10, D-13 |
+| [0008](0008-privacy-lifecycle.md) | D-11 |
+| [0009](0009-outbound-safety.md) | D-12 |
+| [0010](0010-api-contracts.md) | D-14 |
+| [0011](0011-operations.md) | D-15, D-16 |
+
+All records are Proposed. The creation checklist below describes the evidence required before acceptance.
 
 ## Proposed decision backlog
 
@@ -29,7 +47,7 @@ As T-002 remains open and no stakeholder approval was supplied, this architectur
 
 ## ADR creation checklist
 
-For each decision, create a file such as 0001-modular-monolith.md only after actual approval. Include:
+For each decision, preserve the proposed record and record actual approval before changing its status to Accepted. Include:
 - ADR number/title/status/date;
 - context and problem;
 - decision drivers;

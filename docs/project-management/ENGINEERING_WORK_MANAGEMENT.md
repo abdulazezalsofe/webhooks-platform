@@ -2000,7 +2000,7 @@ T-001 — Project Charter
 - [`docs/product/project-charter.md`](../product/project-charter.md)
 - [`docs/product/requirements-gaps.md`](../product/requirements-gaps.md)
 - [`docs/product/mvp-scope.md`](../product/mvp-scope.md)
-- [`docs/product/mvp-success-metrics.md`](../product/mvp-success-metrics.md) — مخرج T-005 المطلوب إنشاؤه.
+- `docs/product/mvp-success-metrics.md` — مخرج T-005 المخطط لإنشائه، غير موجود في المستودع حاليًا.
 - `Webhooks_Project_Task_Plan.md` — مصدر تعريف T-001 إلى T-005 والتبعيات ومعايير الإغلاق، إن كان متاحاً في مساحة المشروع.
 
 ---
@@ -2010,3 +2010,7 @@ T-001 — Project Charter
 **لا توجد إدارة للعمل الهندسي خارج هذا النظام.** أي عمل يحتاج متابعة يجب أن يكون Issue، وأي تقدم يجب أن يظهر في Status، وأي تأخير يجب أن يملك سبباً ومالك متابعة، وأي تغيير في MVP يجب أن يمر عبر Change Request، وأي قرار معماري مؤثر يجب أن يسجل في ADR، وأي إغلاق يجب أن يستند إلى Acceptance Criteria ودليل تحقق.
 
 الهدف ليس إنتاج أكبر عدد من البطاقات أو الوثائق، بل بناء منتج صغير يحقق قيمة واضحة، ويمكن الوثوق به وتشغيله والتحقق من سلوكه، مع إبقاء كل قرار وكل التزام قابلاً للتتبع والمراجعة.
+
+## Proposed execution mapping
+
+The [WP task framework](implementation/README.md) provides local specifications and test plans. Reconcile its IDs with the authoritative Task Plan and existing GitHub work items before adopting it as the execution baseline. The existing governance and approval rules remain in force.

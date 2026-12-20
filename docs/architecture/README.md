@@ -36,6 +36,8 @@ All proposals require approval through the governing engineering process. See [A
 
 ## Documentation index
 
+The [decision closure review](22-decision-closure.md) records verification and pending approvals. The [execution framework](../project-management/implementation/README.md) maps proposed tasks to requirements and test plans.
+
 ### Discovery and requirements
 
 | Document | Purpose |
