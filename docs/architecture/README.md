@@ -143,3 +143,8 @@ An engineering recommendation is not an approval. A Proposed ADR stays Proposed 
 - Review after major design changes and before pilot/production gates.
 
 **Last review:** 2026-12-20 (initial architecture package).
+
+
+## Independent review
+
+- [Independent Architecture Review Checklist](21-independent-architecture-review-checklist.md) — adversarial desk review, severity-ranked findings and definition-of-done status.
