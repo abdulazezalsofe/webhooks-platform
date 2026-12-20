@@ -1,0 +1,11 @@
+flowchart LR
+  PR["Pull Request"] --> CI["Lint / Type Check"]
+  CI --> Unit["Unit + Domain Tests"]
+  Unit --> DB["PostgreSQL / Queue Integration"]
+  DB --> Security["Secret / Dependency / Container Scan"]
+  Security --> Build["Build immutable image"]
+  Build --> Stage["Deploy Staging"]
+  Stage --> Smoke["E2E / Migration / Smoke"]
+  Smoke --> Approval["Manual Production approval"]
+  Approval --> Prod["Deploy same image digest"]
+  Prod --> Verify["Health / Telemetry / Rollback readiness"]

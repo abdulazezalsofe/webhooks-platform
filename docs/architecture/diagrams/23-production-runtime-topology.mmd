@@ -1,0 +1,19 @@
+flowchart TB
+  Edge["TLS Edge / Reverse Proxy"]
+  API["API replicas"]
+  Relay["Outbox Relay"]
+  Worker["Worker replicas"]
+  DB[("Managed PostgreSQL")]
+  Queue["Queue backend"]
+  KMS["KMS / Secret Manager"]
+  Egress["Controlled outbound egress"]
+  Dest["Customer HTTP Destinations"]
+  Edge --> API
+  API --> DB
+  Relay --> DB
+  Relay --> Queue
+  Queue --> Worker
+  Worker --> DB
+  Worker --> KMS
+  Worker --> Egress
+  Egress --> Dest

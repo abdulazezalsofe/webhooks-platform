@@ -1,0 +1,22 @@
+flowchart TB
+  Controller["HTTP Controller / Queue Consumer"]
+  UseCase["Application Use Case"]
+  Domain["Domain Policy / State Machine"]
+  RepoPort["Repository Port"]
+  QueuePort["Queue Port"]
+  HttpPort["HTTP Sender Port"]
+  KeyPort["Key Protection Port"]
+  PgAdapter["PostgreSQL Adapter"]
+  QueueAdapter["Queue Adapter"]
+  HttpAdapter["Safe HTTP Adapter"]
+  KmsAdapter["KMS Adapter"]
+  Controller --> UseCase
+  UseCase --> Domain
+  UseCase --> RepoPort
+  UseCase --> QueuePort
+  UseCase --> HttpPort
+  UseCase --> KeyPort
+  PgAdapter --> RepoPort
+  QueueAdapter --> QueuePort
+  HttpAdapter --> HttpPort
+  KmsAdapter --> KeyPort

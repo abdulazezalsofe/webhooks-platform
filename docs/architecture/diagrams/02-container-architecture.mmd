@@ -1,0 +1,19 @@
+flowchart TB
+  Browser["Dashboard Client"]
+  Internet["External Providers"]
+  API["Management + Ingestion API"]
+  Relay["Outbox Relay"]
+  Queue["Queue Adapter / Backend"]
+  Worker["Routing + Delivery Workers"]
+  PG[("PostgreSQL System of Record")]
+  KMS["Key Protection Service"]
+  Dest["Customer Destinations"]
+  Browser -->|"HTTPS"| API
+  Internet -->|"Webhook POST"| API
+  API -->|"Event + Outbox transaction"| PG
+  Relay -->|"Claim / acknowledge"| PG
+  Relay -->|"Publish stable ID"| Queue
+  Queue -->|"At-least-once job"| Worker
+  Worker -->|"Read / update state"| PG
+  Worker -->|"Protected key operation"| KMS
+  Worker -->|"Signed HTTP POST"| Dest

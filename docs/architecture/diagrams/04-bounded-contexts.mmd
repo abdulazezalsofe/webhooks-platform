@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph Tenant["Tenant and Configuration"]
+    Identity["Identity"]
+    Org["Organizations"]
+    Project["Projects"]
+    Source["Sources"]
+    Destination["Destinations"]
+    Rules["Routing Rules"]
+  end
+  subgraph Processing["Event Processing"]
+    Ingestion["Ingestion"]
+    Event["Events"]
+    Outbox["Outbox"]
+    Delivery["Delivery / Retry / Replay"]
+  end
+  subgraph Platform["Platform Capabilities"]
+    Audit["Audit"]
+    Observe["Observability"]
+    Keys["Key Protection"]
+  end
+  Identity --> Org
+  Org --> Project
+  Project --> Source
+  Project --> Destination
+  Source --> Ingestion
+  Ingestion --> Event
+  Ingestion --> Outbox
+  Event --> Rules
+  Rules --> Delivery
+  Destination --> Delivery
+  Delivery --> Outbox
+  Source --> Keys
+  Destination --> Keys
+  Delivery --> Audit
+  Audit --> Observe

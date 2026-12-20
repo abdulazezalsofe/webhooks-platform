@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph Tenant
+    Organization["Organization"]
+    Membership["Membership"]
+    Project["Project"]
+    Source["Source"]
+    Destination["Destination"]
+  end
+  subgraph EventData
+    Event["Event"]
+    Delivery["Delivery"]
+    Attempt["Delivery Attempt"]
+    Outbox["Outbox Record"]
+  end
+  Organization --> Membership
+  Organization --> Project
+  Project --> Source
+  Project --> Destination
+  Source --> Event
+  Event --> Outbox
+  Event --> Delivery
+  Destination --> Delivery
+  Delivery --> Attempt

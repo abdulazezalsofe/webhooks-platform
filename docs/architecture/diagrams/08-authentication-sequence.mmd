@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant Client
+  participant API
+  participant Identity
+  participant Membership
+  participant Policy
+  participant DB
+  Client->>API: Management request + credential
+  API->>Identity: Authenticate principal
+  Identity-->>API: Principal
+  API->>Membership: Resolve Organization membership
+  Membership-->>API: Role + tenant context
+  API->>Policy: Authorize action/resource
+  Policy-->>API: Allow / deny
+  API->>DB: Tenant-scoped operation
+  DB-->>API: Result
+  API-->>Client: Safe response

@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant Provider
+  participant Ingestion
+  participant Source
+  participant KeyService
+  participant Verifier
+  Provider->>Ingestion: POST raw bytes + signature
+  Ingestion->>Source: Resolve source and key version
+  Source-->>Ingestion: Verification policy
+  Ingestion->>KeyService: Protected key operation / decrypt
+  KeyService-->>Ingestion: Key in protected boundary
+  Ingestion->>Verifier: Compute HMAC over exact bytes
+  Verifier-->>Ingestion: Constant-time compare result
+  alt Invalid signature
+    Ingestion-->>Provider: 401
+  else Valid
+    Ingestion->>Ingestion: Continue validation and durable acceptance
+  end

@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Public["Untrusted Public Network"]
+    Provider["Webhook Provider"]
+    Browser["Browser / API Client"]
+    DNS["DNS answers"]
+    Destination["Customer Destination"]
+  end
+  subgraph App["Application Trust Boundary"]
+    API["API / Ingestion"]
+    Relay["Relay"]
+    Worker["Worker"]
+  end
+  subgraph Protected["Protected Data Plane"]
+    DB[("PostgreSQL")]
+    KMS["KMS / Key Protection"]
+    Queue["Queue"]
+  end
+  Provider --> API
+  Browser --> API
+  API --> DB
+  API --> KMS
+  Relay --> DB
+  Relay --> Queue
+  Queue --> Worker
+  Worker --> DB
+  Worker --> KMS
+  Worker --> DNS
+  Worker --> Destination

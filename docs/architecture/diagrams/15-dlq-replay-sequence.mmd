@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant Operator
+  participant API
+  participant Policy
+  participant DB as PostgreSQL
+  participant Relay
+  Operator->>API: Replay request + reason
+  API->>Policy: Authorize and validate scope
+  Policy-->>API: Allowed
+  API->>DB: BEGIN
+  API->>DB: Insert ReplayRequest / new Delivery
+  API->>DB: Insert audit + dispatch Outbox
+  API->>DB: COMMIT
+  DB-->>API: New Delivery ID
+  API-->>Operator: Replay accepted
+  Relay->>DB: Publish dispatch intent
+  Note over DB: Original Delivery and Attempts remain unchanged

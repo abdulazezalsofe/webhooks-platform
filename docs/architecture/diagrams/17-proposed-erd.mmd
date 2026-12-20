@@ -1,0 +1,15 @@
+erDiagram
+  ORGANIZATION ||--o{ MEMBERSHIP : has
+  USER ||--o{ MEMBERSHIP : joins
+  ORGANIZATION ||--o{ PROJECT : owns
+  PROJECT ||--o{ SOURCE : contains
+  PROJECT ||--o{ DESTINATION : contains
+  PROJECT ||--o{ ROUTING_RULE : configures
+  SOURCE ||--o{ EVENT : receives
+  EVENT ||--o{ OUTBOX_MESSAGE : dispatches
+  EVENT ||--o{ DELIVERY : creates
+  DESTINATION ||--o{ DELIVERY : receives
+  DELIVERY ||--o{ DELIVERY_ATTEMPT : records
+  DELIVERY ||--o{ DELIVERY : replay_parent
+  ORGANIZATION ||--o{ API_KEY : owns
+  ORGANIZATION ||--o{ AUDIT_RECORD : records

@@ -1,0 +1,9 @@
+flowchart LR
+  Event["Accepted Event"] --> Rules["Evaluate active routing rules"]
+  Rules --> Set["Unique matched Destination set"]
+  Set --> D1["Delivery A"]
+  Set --> D2["Delivery B"]
+  Set --> D3["Delivery N"]
+  D1 --> A1["Attempts / status A"]
+  D2 --> A2["Attempts / status B"]
+  D3 --> A3["Attempts / status N"]

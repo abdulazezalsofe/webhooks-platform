@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant Queue
+  participant Worker
+  participant DB as PostgreSQL
+  participant Dest as Destination
+  Queue->>Worker: Job with stable record ID
+  Worker->>DB: Reload authoritative Event / Delivery
+  Worker->>DB: Conditional claim + AttemptStarted
+  Worker->>Dest: Signed HTTP POST
+  Dest-->>Worker: Response / connection lost
+  Worker->>DB: Append Attempt result + state transition
+  alt Retryable and budget remains
+    Worker->>DB: Persist next_attempt_at + Outbox
+  else Exhausted
+    Worker->>DB: Transition to terminal DLQ
+  end

@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant Provider
+  participant API as Ingestion API
+  participant Source as Source Resolver
+  participant Verify as Signature Verifier
+  participant DB as PostgreSQL
+  participant Relay
+  participant Queue
+  Provider->>API: POST raw bytes
+  API->>Source: Resolve Source
+  Source-->>API: Config + secret ref
+  API->>Verify: Verify exact bytes
+  Verify-->>API: Valid
+  API->>DB: BEGIN / Event + Outbox
+  DB-->>API: COMMIT
+  API-->>Provider: 2xx accepted
+  Relay->>DB: Claim Outbox
+  Relay->>Queue: Publish stable message

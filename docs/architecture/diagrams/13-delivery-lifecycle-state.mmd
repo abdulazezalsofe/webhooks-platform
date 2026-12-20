@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Pending
+  Pending --> InProgress: Claim
+  InProgress --> Succeeded: Accepted response
+  InProgress --> RetryScheduled: Retryable + budget
+  InProgress --> FailedFinal: Permanent failure
+  InProgress --> DLQ: Exhausted
+  RetryScheduled --> Pending: Due / dispatch
+  Succeeded --> [*]
+  FailedFinal --> [*]
+  DLQ --> [*]

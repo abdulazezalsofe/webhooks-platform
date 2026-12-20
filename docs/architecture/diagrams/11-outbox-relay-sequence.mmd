@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant RelayA
+  participant DB as PostgreSQL
+  participant Queue
+  participant RelayB
+  RelayA->>DB: Claim rows with SKIP LOCKED + lease
+  DB-->>RelayA: Stable IDs + lease token
+  RelayA->>Queue: Publish stable message ID
+  Note over RelayA,Queue: Crash here can cause duplicate publish
+  RelayB->>DB: Reclaim after lease expiry
+  RelayB->>Queue: Publish same stable ID
+  RelayB->>DB: Acknowledge if lease token still matches

@@ -1,0 +1,14 @@
+flowchart LR
+  Owner["Organization Owner / Admin"]
+  Dev["Developer / Viewer"]
+  Provider["External Provider"]
+  Platform["Webhooks Platform"]
+  Dest["Customer HTTP Destination"]
+  DNS["Public DNS"]
+  Infra["Hosting / PostgreSQL / Queue / KMS"]
+  Owner -->|"Management HTTPS"| Platform
+  Dev -->|"Management HTTPS"| Platform
+  Provider -->|"Webhook POST"| Platform
+  Platform -->|"Signed HTTP POST"| Dest
+  Platform -->|"DNS resolution"| DNS
+  Platform <-->|"Infrastructure operations"| Infra

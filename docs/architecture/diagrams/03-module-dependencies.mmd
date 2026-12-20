@@ -1,0 +1,17 @@
+flowchart LR
+  Identity --> Organizations
+  Organizations --> Projects
+  Projects --> Sources
+  Sources --> Ingestion
+  Ingestion --> Events
+  Ingestion --> Outbox
+  Events --> Routing
+  Destinations --> Routing
+  Routing --> Delivery
+  Delivery --> Outbox
+  Delivery --> Audit
+  Outbox --> QueuePort["Queue Port"]
+  Delivery --> HttpPort["HTTP Port"]
+  Sources --> KeyPort["Key Protection Port"]
+  Destinations --> KeyPort
+  Audit --> Observability

@@ -1,0 +1,10 @@
+flowchart TD
+  Attempt["Attempt result"] --> Classify{"Failure class?"}
+  Classify -->|"Success"| Done["Succeeded"]
+  Classify -->|"Permanent"| Final["FailedFinal"]
+  Classify -->|"Retryable"| Budget{"Budget remains?"}
+  Budget -->|"No"| DLQ["Terminal DLQ"]
+  Budget -->|"Yes"| Delay["Compute exponential backoff + jitter"]
+  Delay --> Persist["Persist next_attempt_at + Outbox"]
+  Persist --> Due["Reconciliation / due signal"]
+  Due --> Retry["New attempt on same Delivery"]

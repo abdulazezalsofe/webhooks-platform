@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant API
+  participant DB as PostgreSQL
+  participant Queue
+  API->>DB: BEGIN
+  API->>DB: INSERT Event
+  API->>DB: INSERT Outbox message
+  API->>DB: COMMIT
+  DB-->>API: Commit confirmed
+  API-->>API: Return 2xx
+  Note over Queue: No queue write is in the acceptance transaction

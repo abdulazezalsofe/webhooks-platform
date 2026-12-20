@@ -1,0 +1,19 @@
+flowchart TB
+  Client["Browser / Provider"]
+  Edge["DNS + TLS Edge"]
+  API["API replicas"]
+  Relay["Relay process"]
+  Worker["Worker replicas"]
+  DB[("Managed PostgreSQL")]
+  Queue["Queue backend"]
+  KMS["KMS / Secret Manager"]
+  Dest["Customer Destinations"]
+  Client --> Edge
+  Edge --> API
+  API --> DB
+  Relay --> DB
+  Relay --> Queue
+  Queue --> Worker
+  Worker --> DB
+  Worker --> KMS
+  Worker --> Dest

@@ -1,0 +1,15 @@
+flowchart TD
+  Commit["Event + Outbox commit"] --> Relay{"Relay available?"}
+  Relay -->|"No"| Pending["Outbox remains pending"]
+  Pending --> Reclaim["Lease expiry / Relay restart"]
+  Reclaim --> Publish["Publish stable job ID"]
+  Relay -->|"Yes"| Publish
+  Publish --> Worker{"Worker processes?"}
+  Worker -->|"Crash"| Redeliver["Queue redelivery / DB reconciliation"]
+  Redeliver --> Worker
+  Worker -->|"Run"| Send["HTTP request to Destination"]
+  Send --> Result{"Response known?"}
+  Result -->|"Yes"| Persist["Append Attempt + state"]
+  Result -->|"Unknown"| Unknown["Record unknown outcome"]
+  Unknown --> Retry["Retry may duplicate remote side effect"]
+  Persist --> Retry

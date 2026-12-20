@@ -1,0 +1,14 @@
+flowchart TB
+  Principal["Authenticated Principal"]
+  Membership["Membership lookup"]
+  Tenant["Trusted Organization context"]
+  Policy["Authorization policy"]
+  Repo["Tenant-scoped repository"]
+  DB[("Composite tenant FKs")]
+  Job["Untrusted queue payload"]
+  Principal --> Membership
+  Membership --> Tenant
+  Tenant --> Policy
+  Policy --> Repo
+  Repo --> DB
+  Job --> Repo
