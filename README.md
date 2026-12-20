@@ -57,3 +57,8 @@ Project work is organized on **dev**. Keep the product-planning changes on that 
 ## Next planning gate
 
 T-002 is not complete for task-closure purposes while its Critical gaps remain unresolved. Resolve those gaps through explicit stakeholder decisions before declaring the audit closed or proceeding on the assumption that the affected requirements are settled.
+
+
+## Architecture learning resources
+
+The [Architecture Learning Portal](docs/learning/README.md) provides a structured, project-specific study system covering the architecture decisions, technologies, patterns, failure modes, security controls, practical labs and committee-defense preparation. It distinguishes proposed decisions from accepted decisions and links every major topic back to the architecture documentation.

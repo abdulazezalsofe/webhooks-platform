@@ -148,3 +148,8 @@ An engineering recommendation is not an approval. A Proposed ADR stays Proposed 
 ## Independent review
 
 - [Independent Architecture Review Checklist](21-independent-architecture-review-checklist.md) — adversarial desk review, severity-ranked findings and definition-of-done status.
+
+
+## Learning and research
+
+- [Architecture Learning Portal](../learning/README.md) — Arabic-first curriculum for architecture foundations, patterns, distributed systems, PostgreSQL, backend technologies, HTTP/networking, security, DevOps, testing, decision rationale, verified resources, practical labs, roadmap and self-assessment.
