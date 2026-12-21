@@ -5,7 +5,7 @@
 | Status | Research-backed proposal; not accepted |
 | Research snapshot | 2026-12-20 |
 | Approval | T-049 and relevant owners pending |
-| Compatibility | No repository lockfile or spike evidence |
+| Compatibility | Restricted bootstrap lockfile exists under WP-050 and WP-051; full-stack compatibility spike remains pending |
 
 ## 1. Decision method
 
@@ -94,7 +94,7 @@ Docker Compose is useful for local PostgreSQL and queue dependencies. Production
 
 Version data must not be treated as lockfile values. On 2026-12-20, the inspected Engineering Execution Plan proposed Node.js 26 LTS, TypeScript 6.0.x, NestJS 12, PostgreSQL 18.7, BullMQ 6.7.x and a Nest BullMQ adapter. It also warned PostgreSQL 19 had recently appeared and recommended staying on PostgreSQL 18 until extension/ORM/hosting compatibility was tested.
 
-The repository has no package.json, so exact compatibility cannot be verified. T-049 spike must validate:
+The restricted bootstrap now has a package.json and lockfile. Its checks cover only the installed bootstrap dependencies. T-049 spike must validate the broader proposed stack:
 - Node/Nest/TypeScript versions and module mode;
 - TypeORM + Nest adapter + pg versions;
 - BullMQ PostgreSQL backend + Nest adapter backendFactory;

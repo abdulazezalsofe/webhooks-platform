@@ -102,6 +102,8 @@ Diagram 17 omits config/secret versions, replay request/items, audit lineage and
 
 ### F-12 — Source authority
 
+Direct source inspection is recorded in [WP-001 execution evidence](../project-management/implementation/tasks/WP-001-verify-authoritative-sources/execution-report.md). The originals were found outside the repository. Revision confirmation and approval remain pending.
+
 README and 00 §3 identify PRD v1.0 Draft for Development and Task Plan as external inputs; neither exists in this tree. Charter and MVP Scope are pending approval; gaps audit is prepared, T-002 remains open. Architecture and traceability are derived proposals. ADR index is a backlog. ../project-management/ENGINEERING_WORK_MANAGEMENT.md §24.3 declares v2.0 approved on dev, while T-004 rollout remains unverified. Obtain original source versions and approval evidence before claiming independent baseline verification. Preserve FR/INV and US aliases.
 
 ### F-13 — Governance

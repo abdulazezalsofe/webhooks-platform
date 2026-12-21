@@ -1,5 +1,9 @@
 # Webhooks Platform
 
+## Backend development
+
+The restricted NestJS bootstrap is tracked under WP-050. See the [development guide](docs/development.md) for prerequisites, installation, environment setup, tests and build commands, and [bootstrap architecture](docs/architecture/bootstrap-notes.md) for boundaries. Phase 2 remains gated.
+
 A multi-tenant SaaS platform for reliable webhook ingestion, routing, delivery, retries, replay, and operational visibility.
 
 This repository currently contains the product-planning baseline and requirements audit. It does not claim that the platform implementation is complete.

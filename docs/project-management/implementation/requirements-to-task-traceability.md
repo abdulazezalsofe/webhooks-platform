@@ -50,3 +50,9 @@ Derived mapping to [requirements inventory](../../architecture/01-requirements-a
 | Observability | WP-046, WP-048 |
 
 NFR domains have no invented numeric requirement IDs.
+
+WP-050 provides restricted scaffolding supporting INV-01 and INV-06 without implementing either invariant. WP-016 retains responsibility for later foundation compliance review.
+
+[WP-051](tasks/WP-051-harden-nestjs-bootstrap/task.md) hardens the WP-050 scaffold and verifies its process and build behavior. It implements neither invariant and leaves the original gates unchanged.
+
+WP-001 records D-001–D-004 responses approving the source baseline and local WP mapping in principle. Full T-to-WP reconciliation remains pending. D-005 is a preference pending Security Owner approval.

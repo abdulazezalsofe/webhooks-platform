@@ -4,7 +4,7 @@ Stable display numbers resolve to permanent WP identifiers. Do not reuse IDs. St
 
 | No. | ID | Title | Phase | Status | Dependencies | Specification | Test plan |
 |---|---|---|---|---|---|---|---|
-| 1 | WP-001 | Verify authoritative sources | 1 | READY | None | [Spec](tasks/WP-001-verify-authoritative-sources/task.md) | [Test](tasks/WP-001-verify-authoritative-sources/test-plan.md) |
+| 1 | WP-001 | Verify authoritative sources | 1 | BLOCKED | None | [Spec](tasks/WP-001-verify-authoritative-sources/task.md) | [Test](tasks/WP-001-verify-authoritative-sources/test-plan.md) |
 | 2 | WP-002 | Approve credential policy | 1 | BLOCKED | WP-001 | [Spec](tasks/WP-002-approve-credential-policy/task.md) | [Test](tasks/WP-002-approve-credential-policy/test-plan.md) |
 | 3 | WP-003 | Approve authorization matrix | 1 | BLOCKED | WP-001 | [Spec](tasks/WP-003-approve-authorization-matrix/task.md) | [Test](tasks/WP-003-approve-authorization-matrix/test-plan.md) |
 | 4 | WP-004 | Define duplicate contracts | 1 | BLOCKED | WP-001 | [Spec](tasks/WP-004-define-duplicate-contracts/task.md) | [Test](tasks/WP-004-define-duplicate-contracts/test-plan.md) |
@@ -53,5 +53,9 @@ Stable display numbers resolve to permanent WP identifiers. Do not reuse IDs. St
 | 47 | WP-047 | Validate end-to-end recovery | 2 | BLOCKED | WP-041, WP-044, WP-045, WP-046 | [Spec](tasks/WP-047-validate-end-to-end-recovery/task.md) | [Test](tasks/WP-047-validate-end-to-end-recovery/test-plan.md) |
 | 48 | WP-048 | Prepare release and restore | 2 | BLOCKED | WP-047 | [Spec](tasks/WP-048-prepare-release-and-restore/task.md) | [Test](tasks/WP-048-prepare-release-and-restore/test-plan.md) |
 | 49 | WP-049 | Verify security and capacity | 2 | BLOCKED | WP-047, WP-048 | [Spec](tasks/WP-049-verify-security-and-capacity/task.md) | [Test](tasks/WP-049-verify-security-and-capacity/test-plan.md) |
+| 50 | WP-050 | Restricted NestJS Foundation Bootstrap | 1 · Restricted enablement | DONE | None | [Spec](tasks/WP-050-restricted-nestjs-foundation-bootstrap/task.md) | [Test](tasks/WP-050-restricted-nestjs-foundation-bootstrap/test-plan.md) |
+| 51 | WP-051 | Harden NestJS Bootstrap After Independent Review | 1 · Restricted enablement | VERIFIED | WP-050 | [Spec](tasks/WP-051-harden-nestjs-bootstrap/task.md) | [Test](tasks/WP-051-harden-nestjs-bootstrap/test-plan.md) |
 
-BLOCKED tasks require listed dependencies and approvals. WP-001 can start source verification; obtaining originals is required for completion.
+WP-050 is explicitly owner-authorized for the initial scaffold only. Its [execution report](tasks/WP-050-restricted-nestjs-foundation-bootstrap/execution-report.md) records results. It does not complete WP-015 or unblock WP-016. WP-016 retains WP-015 as a dependency and must review the scaffold later.
+
+BLOCKED tasks require listed dependencies and approvals. WP-001 records the user's source and baseline responses. T-to-WP mapping reconciliation remains open in its [execution report](tasks/WP-001-verify-authoritative-sources/execution-report.md).

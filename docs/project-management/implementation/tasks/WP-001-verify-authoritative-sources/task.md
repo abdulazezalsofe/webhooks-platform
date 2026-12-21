@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Sources · Decision / documentation
-- Priority P0 · Complexity M · Status READY · Owner TBD
+- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
 - Dependencies None
 - Blocking tasks WP-002, WP-003, WP-004, WP-005, WP-006, WP-008, WP-010
 - Proposed decisions [Source authority](../../../../architecture/22-decision-closure.md)
@@ -42,3 +42,9 @@ Meet the [shared DoD](../../definition-of-ready-and-done.md), pass [test plan](t
 
 ## Risks and edge cases
 Missing original; Conflicting invariant. Verify the associated failure paths before closing.
+
+## Execution evidence
+
+See the [execution report](execution-report.md). Direct source comparison is complete. Product Owner confirmation of the authoritative revision and baseline remains outstanding.
+
+The execution report records the user's subsequent D-001–D-005 responses. Full T-to-WP mapping reconciliation remains to be documented before closure.

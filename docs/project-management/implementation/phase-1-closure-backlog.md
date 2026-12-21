@@ -4,7 +4,7 @@ Documentation and approval only. No application or executable spike.
 
 | No. | ID | Title | Phase | Status | Dependencies | Specification | Test plan |
 |---|---|---|---|---|---|---|---|
-| 1 | WP-001 | Verify authoritative sources | 1 | READY | None | [Spec](tasks/WP-001-verify-authoritative-sources/task.md) | [Test](tasks/WP-001-verify-authoritative-sources/test-plan.md) |
+| 1 | WP-001 | Verify authoritative sources | 1 | BLOCKED | None | [Spec](tasks/WP-001-verify-authoritative-sources/task.md) | [Test](tasks/WP-001-verify-authoritative-sources/test-plan.md) |
 | 2 | WP-002 | Approve credential policy | 1 | BLOCKED | WP-001 | [Spec](tasks/WP-002-approve-credential-policy/task.md) | [Test](tasks/WP-002-approve-credential-policy/test-plan.md) |
 | 3 | WP-003 | Approve authorization matrix | 1 | BLOCKED | WP-001 | [Spec](tasks/WP-003-approve-authorization-matrix/task.md) | [Test](tasks/WP-003-approve-authorization-matrix/test-plan.md) |
 | 4 | WP-004 | Define duplicate contracts | 1 | BLOCKED | WP-001 | [Spec](tasks/WP-004-define-duplicate-contracts/task.md) | [Test](tasks/WP-004-define-duplicate-contracts/test-plan.md) |
@@ -19,3 +19,5 @@ Documentation and approval only. No application or executable spike.
 | 13 | WP-013 | Review formal ADR decisions | 1 | BLOCKED | WP-002, WP-003, WP-008, WP-010, WP-011 | [Spec](tasks/WP-013-review-formal-adr-decisions/task.md) | [Test](tasks/WP-013-review-formal-adr-decisions/test-plan.md) |
 | 14 | WP-014 | Complete traceability review | 1 | BLOCKED | WP-012, WP-013, WP-005, WP-006 | [Spec](tasks/WP-014-complete-traceability-review/task.md) | [Test](tasks/WP-014-complete-traceability-review/test-plan.md) |
 | 15 | WP-015 | Assess Phase 1 gate | 1 | BLOCKED | WP-014, WP-010 | [Spec](tasks/WP-015-assess-phase-1-gate/task.md) | [Test](tasks/WP-015-assess-phase-1-gate/test-plan.md) |
+| 50 | WP-050 | Restricted NestJS Foundation Bootstrap | 1 · Restricted enablement | DONE | None | [Spec](tasks/WP-050-restricted-nestjs-foundation-bootstrap/task.md) | [Test](tasks/WP-050-restricted-nestjs-foundation-bootstrap/test-plan.md) |
+| 51 | WP-051 | Harden NestJS Bootstrap After Independent Review | 1 · Restricted enablement | VERIFIED | WP-050 | [Spec](tasks/WP-051-harden-nestjs-bootstrap/task.md) | [Test](tasks/WP-051-harden-nestjs-bootstrap/test-plan.md) |

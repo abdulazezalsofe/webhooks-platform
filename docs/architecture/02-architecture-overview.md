@@ -9,6 +9,8 @@
 
 ## 1. Recommendation
 
+WP-050 introduced a restricted bootstrap, hardened by WP-051. The target architecture and ADRs remain proposed. Product modules and Phase 2 are not complete. See [bootstrap notes](bootstrap-notes.md).
+
 Adopt a **Modular Monolith** with pragmatic Domain-Driven Design (DDD) boundaries and Ports-and-Adapters at external integration edges. Package the same backend codebase into independently deployable runtime processes where workload isolation requires it:
 
 - Management and public Ingestion API.

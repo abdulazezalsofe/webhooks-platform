@@ -4,7 +4,7 @@
 |---|---|
 | Status | Proposed module model |
 | Style | Modular Monolith + pragmatic DDD |
-| Implementation status | Source code absent; boundaries are target design |
+| Implementation status | Restricted bootstrap only under WP-050 and WP-051; boundaries are target design |
 
 ## 1. Domain language
 

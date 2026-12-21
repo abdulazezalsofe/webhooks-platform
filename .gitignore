@@ -14,6 +14,12 @@ Thumbs.db
 *.temp
 *.bak
 
+# Backend build and dependencies
+node_modules/
+dist/
+dist-test/
+coverage/
+
 # Local environment and secrets
 .env
 .env.*
