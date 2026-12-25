@@ -1,6 +1,6 @@
 # Queue compatibility spike plan
 
-Status — Proposed. No executable spike has been authorized or run. WP-010 specifies this investigation; WP-015 requires evidence or explicit authorization of a separate bounded experiment. Do not initialize the application during this documentation task.
+Status — Local experiment executed. See [results and limitations](../project-management/implementation/queue-compatibility-results.md). Capacity qualification and schema-changing upgrade evidence remain open.
 
 ## Question and candidates
 

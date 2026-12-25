@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Ingestion · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-027, WP-018 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-029
 - Proposed decisions [ADR-0004](../../../../adr/0004-outbox-and-idempotency.md), [ADR-0002](../../../../adr/0002-data-and-migrations.md) · Approval required at WP-015

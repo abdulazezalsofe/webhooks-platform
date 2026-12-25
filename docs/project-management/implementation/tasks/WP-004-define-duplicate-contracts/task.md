@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Reliability · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner project owner
 - Dependencies WP-001
 - Blocking tasks WP-007, WP-011, WP-041
 - Proposed decisions [ADR-0004](../../../../adr/0004-outbox-and-idempotency.md)
@@ -44,3 +44,5 @@ Meet the [shared DoD](../../definition-of-ready-and-done.md), pass [test plan](t
 
 ## Risks and edge cases
 Same key different payload; Concurrent same key. Verify the associated failure paths before closing.
+
+See the [proposed contract](duplicate-contract.md) and [execution report](execution-report.md).

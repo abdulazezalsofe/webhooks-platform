@@ -55,4 +55,16 @@ WP-050 provides restricted scaffolding supporting INV-01 and INV-06 without impl
 
 [WP-051](tasks/WP-051-harden-nestjs-bootstrap/task.md) hardens the WP-050 scaffold and verifies its process and build behavior. It implements neither invariant and leaves the original gates unchanged.
 
-WP-001 records D-001–D-004 responses approving the source baseline and local WP mapping in principle. Full T-to-WP reconciliation remains pending. D-005 is a preference pending Security Owner approval.
+WP-001 records D-001–D-004 responses and acceptance of the local mapping and gaps. WP-002 records the subsequent Product Owner and Security Owner approval for option A.
+
+WP-002 records Product Owner and Security Owner approval of the INV-07 credential amendment in [ADR-0006](../../adr/0006-credential-protection.md). Implementation remains assigned to later tasks.
+
+WP-003 records approval of the authorization matrix and tenant isolation controls in [ADR-0005](../../adr/0005-tenant-authorization.md).
+
+WP-004 records project owner approval of [duplicate contracts](tasks/WP-004-define-duplicate-contracts/duplicate-contract.md). WP-005 records project owner approval of the [data lifecycle policy](tasks/WP-005-approve-data-lifecycle/data-lifecycle.md).
+
+WP-006 through WP-012 record [engineering decisions](phase-1-engineering-decisions.md) and [logical data review](logical-data-review.md). WP-013 through WP-015 retain the [gate blockers](phase-1-gate-report.md).
+
+[Semantic review](phase-1-semantic-review.md) records the current verification scenarios and remaining approval dependency.
+
+WP-013–015 are DONE following the recorded ADR-0011 approval and gate review. See [gate assessment](phase-1-gate-report.md).

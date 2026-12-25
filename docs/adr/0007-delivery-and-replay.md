@@ -1,6 +1,6 @@
 # 0007 — delivery and replay
 
-Status — Proposed. Decision backlog D-09, D-10, D-13. No approval recorded.
+Status — Accepted. Decision backlog D-09, D-10, D-13. Project owner delegated consistent Product and Security decisions in Phase 1.
 
 ## Context
 External HTTP outcomes can be unknown and configurations change.
@@ -36,7 +36,9 @@ INV-02/03/04/05/08; FR-RPL-01–03; FR-RET-01–03
 08 §§4–9; 22 F-05/F-06/F-08. See [decision closure](../architecture/22-decision-closure.md).
 
 ## Open questions
-Approve numeric policy, replay eligibility and config selection.
+Verify operational defaults under pilot workload before changing them.
+
+The approved [Phase 1 decisions](../project-management/implementation/phase-1-engineering-decisions.md) record retry bounds, replay eligibility and configuration selection for WP-006, WP-007 and WP-009.
 
 ## Approval owner
 Product Owner + Technical Lead + Security Owner. Record approver, date and evidence only after authorization.

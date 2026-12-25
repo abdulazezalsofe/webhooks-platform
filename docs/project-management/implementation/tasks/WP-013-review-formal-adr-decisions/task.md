@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Governance · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-002, WP-003, WP-008, WP-010, WP-011
 - Blocking tasks WP-014
 - Proposed decisions [ADR-0001](../../../../adr/0001-modular-monolith.md), [ADR-0002](../../../../adr/0002-data-and-migrations.md), [ADR-0003](../../../../adr/0003-queue-backend.md), [ADR-0004](../../../../adr/0004-outbox-and-idempotency.md), [ADR-0005](../../../../adr/0005-tenant-authorization.md), [ADR-0006](../../../../adr/0006-credential-protection.md), [ADR-0007](../../../../adr/0007-delivery-and-replay.md), [ADR-0008](../../../../adr/0008-privacy-lifecycle.md), [ADR-0009](../../../../adr/0009-outbound-safety.md), [ADR-0010](../../../../adr/0010-api-contracts.md), [ADR-0011](../../../../adr/0011-operations.md)
@@ -43,3 +43,5 @@ Meet the [shared DoD](../../definition-of-ready-and-done.md), pass [test plan](t
 
 ## Risks and edge cases
 No approval evidence; Rejected proposal. Verify the associated failure paths before closing.
+
+See the [ADR review](execution-report.md) for accepted decisions and outstanding evidence.

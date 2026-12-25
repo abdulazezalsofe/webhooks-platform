@@ -1,6 +1,6 @@
 # 0004 — outbox and idempotency
 
-Status — Proposed. Decision backlog D-05, D-06. No approval recorded.
+Status — Accepted. Decision backlog D-05, D-06. Project owner delegated approval of consistent engineering decisions in Phase 1.
 
 ## Context
 DB and queue writes can fail independently.
@@ -37,6 +37,8 @@ INV-01, INV-02, INV-03, INV-05, INV-08
 
 ## Open questions
 Product must approve inbound key scope and retention.
+
+The [WP-004 duplicate contract](../project-management/implementation/tasks/WP-004-define-duplicate-contracts/duplicate-contract.md) records project owner approval of identity scopes and the 24 hour request key window. WP-011 records the Outbox recovery design in [Phase 1 decisions](../project-management/implementation/phase-1-engineering-decisions.md).
 
 ## Approval owner
 Technical Lead + Product Owner. Record approver, date and evidence only after authorization.

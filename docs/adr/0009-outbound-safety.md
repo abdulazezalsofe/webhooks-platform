@@ -1,6 +1,6 @@
 # 0009 — outbound safety
 
-Status — Proposed. Decision backlog D-12. No approval recorded.
+Status — Accepted. Decision backlog D-12. Security Owner delegated consistent security design decisions in Phase 1.
 
 ## Context
 Customer destinations cross the network trust boundary.
@@ -36,7 +36,7 @@ FR-ROU-03; NFR Security
 11 §5; 12 TH-05/15; 22 F-07. See [decision closure](../architecture/22-decision-closure.md).
 
 ## Open questions
-Approve allowed ports and network policy.
+Verify deployment egress restrictions before production use. WP-008 specifies HTTPS on port 443 and connection pinning in the [Phase 1 decisions](../project-management/implementation/phase-1-engineering-decisions.md).
 
 ## Approval owner
 Security Owner. Record approver, date and evidence only after authorization.

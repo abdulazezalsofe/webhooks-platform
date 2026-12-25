@@ -2,7 +2,9 @@
 
 ## Identity
 - Phase 1 · Security · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner project owner
+
+Review evidence is recorded in [execution-report.md](execution-report.md) and [Phase 1 engineering decisions](../../phase-1-engineering-decisions.md).
 - Dependencies WP-001
 - Blocking tasks WP-009, WP-013
 - Proposed decisions [ADR-0009](../../../../adr/0009-outbound-safety.md)

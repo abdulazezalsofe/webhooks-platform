@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Delivery · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-038 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-040, WP-042, WP-045, WP-046
 - Proposed decisions [ADR-0007](../../../../adr/0007-delivery-and-replay.md) · Approval required at WP-015

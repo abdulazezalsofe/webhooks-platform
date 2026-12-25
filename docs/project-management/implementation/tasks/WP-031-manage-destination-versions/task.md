@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Configuration · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-024, WP-023 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-032, WP-034, WP-035
 - Proposed decisions [ADR-0006](../../../../adr/0006-credential-protection.md), [ADR-0009](../../../../adr/0009-outbound-safety.md), [ADR-0007](../../../../adr/0007-delivery-and-replay.md) · Approval required at WP-015

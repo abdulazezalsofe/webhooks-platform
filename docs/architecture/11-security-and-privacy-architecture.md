@@ -2,6 +2,8 @@
 
 Status: Proposed security design. Security Owner approval required. GAP-001, GAP-003, GAP-014 and GAP-018 remain Critical.
 
+The credential storage amendment and controls in [ADR-0006](../adr/0006-credential-protection.md) were accepted through WP-002. Other security design decisions retain their existing status.
+
 ## 1. Security objectives
 
 Protect tenant confidentiality and integrity, prevent unauthorized delivery, protect source and destination credentials, make accepted events durable, constrain outbound network access, and retain enough sanitized audit evidence for investigation. Security claims are design targets until tested.
@@ -33,7 +35,7 @@ Source and Destination HMAC secrets must be retrievable by a tightly controlled 
 
 If a managed KMS provides MAC operations, evaluate whether it supports the required HMAC algorithm, throughput, latency, regional behavior and key lifecycle. It is an alternative, not assumed available.
 
-This is a technically valid proposed resolution for GAP-001, not an approved amendment to INV-07. Product/Security Owner must clarify INV-07 to distinguish API-key hashing from encrypted HMAC secret protection.
+WP-002 approved the INV-07 amendment distinguishing API-key hashing from encrypted HMAC secret protection. See ADR-0006 for the approved controls.
 
 ## 4. Cryptographic and signature controls
 

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=24.7 <25"
   },
   "packageManager": "npm@11.8.0",
   "scripts": {
@@ -12,6 +12,9 @@
     "start": "node dist/main.js",
     "dev": "node scripts/clean.mjs dist && node --env-file-if-exists=.env scripts/watch.mjs app",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "db:migrate": "npm run build && node --env-file-if-exists=.env dist/infrastructure/database/migrate.js",
+    "test:db": "npm run test:compile && node --test --test-concurrency=1 \"dist-test/test/*.integration.js\"",
     "lint": "eslint src test scripts",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.{ts,mjs}\" \"scripts/**/*.mjs\" \"*.json\" \"*.mjs\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.{ts,mjs}\" \"scripts/**/*.mjs\" \"*.json\" \"*.mjs\"",
@@ -19,12 +22,20 @@
     "test": "npm run test:compile && node --test \"dist-test/src/**/*.test.js\"",
     "test:e2e": "npm run test:compile && node --test \"dist-test/test/**/*.test.js\"",
     "test:watch": "node scripts/clean.mjs dist-test && node scripts/watch.mjs test",
-    "coverage": "npm run test:compile && node --experimental-test-coverage --test \"dist-test/**/*.test.js\""
+    "coverage": "npm run test:compile && node --experimental-test-coverage --test \"dist-test/**/*.test.js\"",
+    "queue:migrate": "npm run build && node --env-file-if-exists=.env dist/infrastructure/queue/migrate.js",
+    "worker:relay": "node --env-file-if-exists=.env dist/workers/relay.js",
+    "worker:events": "node --env-file-if-exists=.env dist/workers/events.js",
+    "worker:deliveries": "node --env-file-if-exists=.env dist/workers/deliveries.js"
   },
   "dependencies": {
+    "@aws-sdk/client-kms": "3.1195.0",
+    "@nestjs/bullmq": "12.0.2",
     "@nestjs/common": "12.7.3",
     "@nestjs/core": "12.7.3",
     "@nestjs/platform-express": "12.7.3",
+    "bullmq": "6.9.0",
+    "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
@@ -32,6 +43,7 @@
     "@eslint/js": "10.0.1",
     "@nestjs/testing": "12.7.3",
     "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",

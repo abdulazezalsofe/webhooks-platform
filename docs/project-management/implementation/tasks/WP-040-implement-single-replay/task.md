@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Replay · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status READY · Owner TBD
 - Dependencies WP-039, WP-009 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-041
 - Proposed decisions [ADR-0007](../../../../adr/0007-delivery-and-replay.md) · Approval required at WP-015

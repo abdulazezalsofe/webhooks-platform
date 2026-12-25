@@ -1,6 +1,10 @@
 # WP-051 — Execution report
 
-Status — VERIFIED. All seven review findings were addressed and the checks below passed. Owner acceptance for DONE is not recorded. This task does not authorize Phase 2 or approve an ADR.
+Status — DONE. All seven review findings were addressed and the checks below passed. Owner acceptance is recorded below. This task does not authorize Phase 2 or approve an ADR.
+
+## Owner acceptance
+
+The user accepted WP-051 in the conversation. Status is now DONE.
 
 ## Review finding evidence
 

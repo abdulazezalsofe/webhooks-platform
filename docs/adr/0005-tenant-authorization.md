@@ -1,6 +1,6 @@
 # 0005 — tenant authorization
 
-Status — Proposed. Decision backlog D-07. No approval recorded.
+Status — Accepted. Decision backlog D-07. Product Owner and Security Owner approval recorded in WP-003.
 
 ## Context
 Resources belong to organizations and roles differ.
@@ -36,7 +36,9 @@ INV-06; FR-IAM-02
 11 §§2,7; 22 F-02. See [decision closure](../architecture/22-decision-closure.md).
 
 ## Open questions
-Approve role matrix and project boundary.
+Review future changes to role grants and project boundaries with the owners.
+
+The accepted [WP-003 authorization policy](../project-management/implementation/tasks/WP-003-approve-authorization-matrix/authorization-policy.md) defines role grants, machine scopes and ownership checks.
 
 ## Approval owner
 Product Owner + Security Owner. Record approver, date and evidence only after authorization.

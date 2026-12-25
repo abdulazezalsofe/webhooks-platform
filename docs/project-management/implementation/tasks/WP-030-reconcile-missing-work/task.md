@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Messaging · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-029 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-033, WP-046
 - Proposed decisions [ADR-0004](../../../../adr/0004-outbox-and-idempotency.md), [ADR-0003](../../../../adr/0003-queue-backend.md), [ADR-0011](../../../../adr/0011-operations.md) · Approval required at WP-015

@@ -1,6 +1,6 @@
 # 0010 — api contracts
 
-Status — Proposed. Decision backlog D-14. No approval recorded.
+Status — Accepted. Decision backlog D-14. API design approved under project owner delegation. Endpoint schemas require review during implementation.
 
 ## Context
 Management and ingestion have different trust models.
@@ -36,7 +36,7 @@ FR-ING-01–06; FR-IAM-01–03
 10 §§1–9. See [decision closure](../architecture/22-decision-closure.md).
 
 ## Open questions
-Approve session, API errors and pagination.
+See [Phase 1 decisions](../project-management/implementation/phase-1-engineering-decisions.md) for session, error and pagination rules.
 
 ## Approval owner
 Product Owner + Technical Lead + Security Owner. Record approver, date and evidence only after authorization.

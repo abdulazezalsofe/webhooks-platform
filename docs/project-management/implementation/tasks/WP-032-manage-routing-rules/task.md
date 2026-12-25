@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Routing · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-031 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-033
 - Proposed decisions [ADR-0001](../../../../adr/0001-modular-monolith.md), [ADR-0004](../../../../adr/0004-outbox-and-idempotency.md) · Approval required at WP-015

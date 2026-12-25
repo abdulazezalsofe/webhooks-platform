@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Governance · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-012, WP-013, WP-005, WP-006
 - Blocking tasks WP-015
 - Proposed decisions [ADR-0004](../../../../adr/0004-outbox-and-idempotency.md), [ADR-0005](../../../../adr/0005-tenant-authorization.md), [ADR-0007](../../../../adr/0007-delivery-and-replay.md)
@@ -44,3 +44,5 @@ Meet the [shared DoD](../../definition-of-ready-and-done.md), pass [test plan](t
 
 ## Risks and edge cases
 Missing requirement link; Unapproved policy. Verify the associated failure paths before closing.
+
+See the [traceability review](execution-report.md) for the identifier and link checks and remaining gaps.

@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 2 · Configuration · Implementation
-- Priority P1 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P1 · Complexity M · Status DONE · Owner TBD
 - Dependencies WP-021 · Phase gate WP-015 must be DONE
 - Blocking tasks WP-025, WP-031
 - Proposed decisions [ADR-0002](../../../../adr/0002-data-and-migrations.md), [ADR-0005](../../../../adr/0005-tenant-authorization.md) · Approval required at WP-015

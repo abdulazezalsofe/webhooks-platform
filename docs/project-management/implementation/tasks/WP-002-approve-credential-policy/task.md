@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Security · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner Product Owner + Security Owner
 - Dependencies WP-001
 - Blocking tasks WP-009, WP-012, WP-013
 - Proposed decisions [ADR-0006](../../../../adr/0006-credential-protection.md)
@@ -44,3 +44,7 @@ Meet the [shared DoD](../../definition-of-ready-and-done.md), pass [test plan](t
 
 ## Risks and edge cases
 Hash-only HMAC; Revoked version. Verify the associated failure paths before closing.
+
+## Execution evidence
+
+See [execution report](execution-report.md). Product Owner and Security Owner approved the amendment and controls. ADR-0006 is Accepted.

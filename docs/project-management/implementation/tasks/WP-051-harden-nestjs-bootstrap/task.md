@@ -4,7 +4,7 @@
 
 - Phase 1 · Restricted engineering enablement
 - Type Engineering hardening · Priority P0 · Complexity M
-- Status VERIFIED · Owner project owner
+- Status DONE · Owner project owner
 - Dependency WP-050 (DONE)
 - Blocks no existing task. WP-015 and WP-016 retain their original dependencies and gates.
 
@@ -33,4 +33,4 @@ No business features, database, ORM, queue, Redis, new architecture approvals, P
 
 [Test plan](test-plan.md), [execution report](execution-report.md), [execution standard](../../task-execution-standard.md), [bootstrap boundaries](../../../../architecture/bootstrap-notes.md).
 
-Implementation and verification are complete. Owner acceptance remains to be recorded before marking DONE under the execution standard.
+Implementation and verification are complete. Owner acceptance is recorded in the execution report.

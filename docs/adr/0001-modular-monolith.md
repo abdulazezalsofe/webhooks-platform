@@ -1,6 +1,6 @@
 # 0001 — modular monolith
 
-Status — Proposed. Decision backlog D-01. No approval recorded.
+Status — Accepted. Decision backlog D-01. Modular monolith design accepted under the project owner's Phase 1 engineering delegation.
 
 ## Context
 One codebase must support independently scaled API, relay and workers.

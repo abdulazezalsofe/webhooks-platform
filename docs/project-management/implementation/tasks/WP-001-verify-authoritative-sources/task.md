@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Sources · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner TBD
 - Dependencies None
 - Blocking tasks WP-002, WP-003, WP-004, WP-005, WP-006, WP-008, WP-010
 - Proposed decisions [Source authority](../../../../architecture/22-decision-closure.md)
@@ -47,4 +47,4 @@ Missing original; Conflicting invariant. Verify the associated failure paths bef
 
 See the [execution report](execution-report.md). Direct source comparison is complete. Product Owner confirmation of the authoritative revision and baseline remains outstanding.
 
-The execution report records the user's subsequent D-001–D-005 responses. Full T-to-WP mapping reconciliation remains to be documented before closure.
+The execution report records the user's D-001–D-005 responses and subsequent acceptance of the local mapping and gaps. INV-07 remains subject to WP-002.

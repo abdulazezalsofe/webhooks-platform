@@ -21,7 +21,13 @@ function launch(env: NodeJS.ProcessEnv, probe = false) {
         ]
       : [entry],
     {
-      env: { ...process.env, NODE_ENV: 'test', LOG_LEVEL: 'fatal', ...env },
+      env: {
+        ...process.env,
+        NODE_ENV: 'test',
+        LOG_LEVEL: 'fatal',
+        DATABASE_URL: 'postgresql://local:synthetic@127.0.0.1:5432/webhooks',
+        ...env,
+      },
       stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
     },
   );
@@ -91,6 +97,19 @@ test('invalid configuration exits before listening without exposing values', asy
     if (run.child.exitCode === null && run.child.signalCode === null) {
       run.child.kill('SIGKILL');
     }
+  }
+});
+
+test('missing database configuration fails startup without exposing secrets', async () => {
+  const run = launch({ HOST: '127.0.0.1', DATABASE_URL: '' });
+  try {
+    const [code] = await waitForExit(run.exited);
+    assert.equal(code, 1);
+    assert.match(run.output(), /Invalid DATABASE_URL/);
+    assert(!run.output().includes('synthetic'));
+  } finally {
+    if (run.child.exitCode === null && run.child.signalCode === null)
+      run.child.kill('SIGKILL');
   }
 });
 

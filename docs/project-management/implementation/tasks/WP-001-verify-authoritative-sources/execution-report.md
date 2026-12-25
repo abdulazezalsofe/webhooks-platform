@@ -61,3 +61,7 @@ The three original source hashes were rechecked and match the register above. Th
 ## Mapping follow-up
 
 [Source task reconciliation](../../source-task-reconciliation.md) inventories T-001–T-124 and identifies related WP scopes and missing dedicated equivalents. Associations are preliminary. Source closure criteria and uncovered deliverables still require reconciliation before treating the mapping as complete. WP-001 remains BLOCKED pending that review.
+
+## Mapping acceptance
+
+The user explicitly approved the local mapping and recorded differences in response to the approval request. Uncovered source deliverables remain gaps for future planning. WP-001 is DONE for source verification and baseline approval. INV-07 policy approval remains a separate WP-002 decision.

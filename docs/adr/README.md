@@ -22,7 +22,7 @@ T-002 remains open. The following backlog preserves the original D identifiers. 
 | [0010](0010-api-contracts.md) | D-14 |
 | [0011](0011-operations.md) | D-15, D-16 |
 
-All records are Proposed. The creation checklist below describes the evidence required before acceptance.
+The original backlog below is a historical snapshot. Consult each ADR for its current status and the scope of acceptance. The creation checklist describes the evidence required before acceptance.
 
 ## Proposed decision backlog
 

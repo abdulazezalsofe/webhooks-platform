@@ -2,7 +2,7 @@
 
 ## Identity
 - Phase 1 · Privacy · Decision / documentation
-- Priority P0 · Complexity M · Status BLOCKED · Owner TBD
+- Priority P0 · Complexity M · Status DONE · Owner project owner
 - Dependencies WP-001
 - Blocking tasks WP-012, WP-014, WP-045
 - Proposed decisions [ADR-0008](../../../../adr/0008-privacy-lifecycle.md)
@@ -43,3 +43,7 @@ Meet the [shared DoD](../../definition-of-ready-and-done.md), pass [test plan](t
 
 ## Risks and edge cases
 Expired payload; Restore older backup. Verify the associated failure paths before closing.
+
+See the [proposed lifecycle](data-lifecycle.md) and [execution report](execution-report.md).
+
+Project owner approval is recorded. Legal obligations and hold authority must be confirmed before operational use.

@@ -1,6 +1,6 @@
 # 0008 — privacy lifecycle
 
-Status — Proposed. Decision backlog D-11. No approval recorded.
+Status — Accepted for project design. Decision backlog D-11. Owner approval recorded in WP-005.
 
 ## Context
 Payloads and history have different privacy needs.
@@ -36,7 +36,9 @@ INV-04/05/06; NFR Security
 09 §10; 11 §8; 22 F-04. See [decision closure](../architecture/22-decision-closure.md).
 
 ## Open questions
-Approve periods, holds and deletion authority.
+Confirm applicable legal obligations and named hold authority before operational use.
+
+The [WP-005 lifecycle policy](../project-management/implementation/tasks/WP-005-approve-data-lifecycle/data-lifecycle.md) records approved project retention periods, deletion and restore rules. The user's approval does not establish external legal compliance.
 
 ## Approval owner
 Product + Privacy/Legal Owner. Record approver, date and evidence only after authorization.
